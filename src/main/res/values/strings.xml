@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Pi Hello</string>
-    <string name="servicedesc">My NFC HCE Service</string>
-    <string name="aiddesc">AID for Raspberry Pi</string>
+    <string name="app_name">Hackeriet Door Opener</string>
+    <string name="servicedesc">Hackeriet Door Opener Service</string>
+    <string name="aiddesc">AID for Hackeriet Door</string>
 </resources>

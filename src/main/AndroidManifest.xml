@@ -2,8 +2,8 @@
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature android:name="android.hardware.nfc.hce" android:required="true" />
 
-    <application android:label="Pi Hello">
-        <service android:name=".MyHCEService"
+    <application android:label="Hackeriet Door Opener">
+        <service android:name=".DoorOpenerService"
                  android:exported="true"
                  android:permission="android.permission.BIND_NFC_SERVICE">
             <intent-filter>

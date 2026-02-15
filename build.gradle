@@ -13,10 +13,10 @@ plugins {
 }
 
 android {
-    namespace 'com.pi.hello'
+    namespace 'no.hackeriet.door'
     compileSdk 34
     defaultConfig {
-        applicationId "com.pi.hello"
+        applicationId "no.hackeriet.door"
         minSdk 21
         targetSdk 34
         versionCode 1
