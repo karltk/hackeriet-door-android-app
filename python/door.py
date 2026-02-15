@@ -3,6 +3,7 @@ from smartcard.util import toBytes
 import hmac
 import hashlib
 import secrets
+import time
 
 # This is the ISO 7816-4 "SELECT" command
 # 00 A4 04 00 (Select by AID) + 07 (Length) + F0010203040506 (Your AID)
@@ -24,6 +25,9 @@ def main():
     reader = r[0]
     print(f"Connected to: {reader}")
 
+    last_auth_time = 0
+    cooldown_seconds = 3
+
     while True:
         try:
             connection = reader.createConnection()
@@ -32,6 +36,11 @@ def main():
             if sw1 == 0x90 and sw2 == 0x00:
                 response = "".join(map(chr, data))
                 if "Hello" in response:
+                    current_time = time.time()
+                    if current_time - last_auth_time < cooldown_seconds:
+                        connection.disconnect()
+                        continue
+
                     print("Phone Recognized: Hello!")
                     challenge_data = secrets.token_bytes(8)
                     challenge_apdu = list(CHALLENGE_COMMAND) + [len(challenge_data)] + list(challenge_data)
@@ -40,6 +49,7 @@ def main():
                         expected_hmac = hmac.new(SECRET_KEY, challenge_data, hashlib.sha256).digest()
                         if bytes(hmac_response) == expected_hmac:
                             print("✓ HMAC verification successful - Access granted!")
+                            last_auth_time = current_time
                         else:
                             print("✗ HMAC verification failed - Access denied!")
                     else:
