@@ -3,7 +3,7 @@ package no.hackeriet.door;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-public class DoorOpenerServiceTest {
+public class TestDoorOpenerService {
 
     @Test
     public void testExtractChallengeData_validApdu() {
